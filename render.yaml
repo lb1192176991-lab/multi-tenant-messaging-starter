@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: multi-tenant-messaging-starter
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    disk:
+      name: platform-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: SENT_DM_API_KEY
+        sync: false
+      - key: SENT_DM_WEBHOOK_SECRET
+        sync: false
+      - key: SENT_SANDBOX
+        value: "true"
+      - key: OPERATOR_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: PLATFORM_NAME
+        value: Northwind Messaging
+      - key: DEFAULT_COUNTRY_CODE
+        value: "+1"
+      - key: HOME_COUNTRY
+        value: US
+      - key: TRUST_PROXY
+        value: "1"

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" width="1100" height="440" role="img" aria-labelledby="t d">
+  <title id="t">Request and webhook flow</title>
+  <desc id="d">The operator console and the tenant portal call the API layer. The API layer reads and writes the store and calls the Sent API with the organization key and an x-profile-id header. Sent returns a signed webhook that carries the profile id.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#130f0c"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#266df0"/></marker>
+  </defs>
+  <rect width="1100" height="440" fill="#fdfcfc"/>
+  <g fill="#ffffff" stroke="#dedcdc" stroke-width="1">
+    <rect x="20.5" y="80.5" width="210" height="72" rx="12"/>
+    <rect x="20.5" y="240.5" width="210" height="72" rx="12"/>
+    <rect x="330.5" y="140.5" width="230" height="120" rx="12" stroke="#266df0"/>
+    <rect x="690.5" y="40.5" width="260" height="72" rx="12"/>
+    <rect x="690.5" y="200.5" width="390" height="100" rx="12" stroke="#266df0"/>
+  </g>
+  <g font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="17" font-weight="600" fill="#130f0c">
+    <text x="40" y="112">Operator console</text>
+    <text x="40" y="272">Tenant portal</text>
+    <text x="350" y="190">API layer</text>
+    <text x="710" y="72">Store</text>
+    <text x="710" y="232">Sent API</text>
+  </g>
+  <g font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#6b6560">
+    <text x="40" y="134">/operator, one password</text>
+    <text x="40" y="294">/tenant, email and password</text>
+    <text x="350" y="214">checks the signed session</text>
+    <text x="350" y="234">scopes every query by tenant</text>
+    <text x="710" y="94">SQLite or Postgres</text>
+    <text x="710" y="258">Authorization: organization key</text>
+    <text x="710" y="278">x-profile-id: the tenant's profile</text>
+  </g>
+  <g stroke="#130f0c" stroke-width="1.5" fill="none">
+    <path d="M232 116C280 116 280 170 328 170" marker-end="url(#ah)"/>
+    <path d="M232 276C280 276 280 230 328 230" marker-end="url(#ah)"/>
+    <path d="M562 170C626 170 626 76 688 76" marker-end="url(#ah)"/>
+  </g>
+  <g stroke="#266df0" stroke-width="1.5" fill="none">
+    <path d="M562 230H688" marker-end="url(#ab)"/>
+    <path d="M885 302V386H445V262" marker-end="url(#ab)" stroke-dasharray="6 5"/>
+  </g>
+  <g font-family="Inter,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="14" fill="#130f0c">
+    <text x="262" y="102">JSON requests</text>
+    <text x="262" y="322">JSON requests</text>
+    <text x="700" y="140">read and write</text>
+    <text x="576" y="222">send</text>
+    <text x="465" y="376">Signed webhook with the profile id</text>
+  </g>
+  <text x="465" y="406" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#6b6560">POST /webhooks/sent, payload.account_id is the profile id</text>
+</svg>
