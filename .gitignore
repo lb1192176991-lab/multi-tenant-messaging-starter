@@ -1,0 +1,14 @@
+*.tsbuildinfo
+.env
+.next
+.DS_Store
+AGENTS.md
+CLAUDE.md
+coverage
+data
+dist
+next-env.d.ts
+node_modules
+.vercel
+.env.*
+!.env.example

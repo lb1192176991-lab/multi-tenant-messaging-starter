@@ -1,0 +1,46 @@
+{
+  "name": "multi-tenant-messaging-starter",
+  "version": "1.0.0",
+  "description": "A multi-tenant messaging platform starter on the Sent API: one sender profile per customer, built with Next.js and TypeScript",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p scripts/tsconfig.json && tsc --noEmit -p tests/tsconfig.json",
+    "test": "tsx --test --test-concurrency=1 tests/*.test.ts",
+    "demo": "tsx scripts/demo.ts",
+    "demo:production": "npm run build && tsx scripts/demo.ts --production",
+    "init": "tsx scripts/init-env.ts",
+    "setup:webhook": "tsx --env-file=.env scripts/setup.ts webhook",
+    "seed:demo": "tsx --env-file=.env scripts/seed-demo.ts",
+    "simulate": "tsx --env-file=.env scripts/simulate.ts",
+    "mock:sent": "tsx --env-file=.env scripts/mock-sent.ts",
+    "lint": "biome lint .",
+    "lint:prose": "tsx scripts/lint-prose.ts",
+    "audit:deps": "npm audit --audit-level=high",
+    "check": "npm run typecheck && npm run lint && npm run lint:prose && npm test && npm run audit:deps"
+  },
+  "dependencies": {
+    "@sentdm/sentdm": "^0.55.0",
+    "next": "^16.4.6",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "^22.13.0",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.19.0",
+    "typescript": "^7.0.2"
+  }
+}
